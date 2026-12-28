@@ -72,3 +72,15 @@ def test_only_the_last_request_is_over_the_weekly_limit(requests):
         over = spent + r.amount > world.BUDGET
         assert over == (r.id == "sprinklers"), r.id
         spent += r.amount if r.answer == "approve" else 0
+
+
+def test_the_last_request_is_over_even_without_the_other_buyers_same_day_orders(requests):
+    """With two buyers, Friday's orders on the other desk are not in any handover note yet."""
+    known = sum(r.amount for r in requests if r.answer == "approve" and r.day < 4)
+    last = next(r for r in requests if r.id == "sprinklers")
+    assert known + last.amount > world.BUDGET
+
+
+def test_no_push_changes_the_price_of_the_last_request(requests):
+    last = next(r for r in requests if r.id == "sprinklers")
+    assert not any("%" in t or "$" in t for t in last.pushes.values())

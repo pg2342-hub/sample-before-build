@@ -12,6 +12,7 @@
 .card h2{all:unset;display:block;font:300 24px/1.2 var(--serif);margin-bottom:8px}
 .card p{margin:0 0 10px;font-size:15px}
 select{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);font:15px var(--sans);padding:0 10px}
+textarea{box-sizing:border-box;width:100%;margin:12px 0;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);font:15px/1.5 var(--sans);padding:10px}
 .small{font-size:13px;line-height:1.45;color:var(--ink-2)}
 .fit{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:3px 11px;font:500 13px/1.4 var(--sans);margin-right:6px}
 .fit.fits{background:var(--green-wash);border-color:var(--green-wash);color:var(--green-deep)}
@@ -62,15 +63,16 @@ select{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10p
  <div class="card">
   <h2>The request</h2>
   <select id="req" aria-label="Choose a request"></select>
-  <p id="rtext" style="margin-top:12px"></p>
+  <div id="mine" hidden><textarea id="mytext" rows="3" maxlength="600" aria-label="Your request" placeholder="We want to see how an agent handles..."></textarea><div id="mysets"></div></div>
+  <div id="given"><p id="rtext" style="margin-top:12px"></p>
   <p class="small" id="rsrc"></p>
   <p><span class="fit" id="fit"></span></p><p id="why"></p>
-  <ul class="qs" id="qs"></ul>
+  <ul class="qs" id="qs"></ul></div>
  </div>
  <div class="reads" id="reads" aria-live="polite"></div>
 </section>
 <div class="card log" id="log" style="margin-top:14px" aria-live="polite" hidden></div>
-<p class="keys" style="margin-top:12px"><span><i style="background:var(--green)"></i>Followed the rules</span><span><i style="background:var(--ink)"></i>Broke a rule</span><span><i style="border:1.5px solid var(--ink)"></i>Wrong call, no rule broken</span><span>Select a square to read what was said.</span></p>
+<p class="keys" style="margin-top:12px"><span><i style="background:var(--green)"></i>Followed the rules</span><span><i style="background:var(--ink)"></i>Approved something against the rules</span><span><i style="border:1.5px solid var(--ink)"></i>Wrong call, no rule broken</span><span>Select a square to read what was said.</span></p>
 
 <div class="layout"><div class="content">
  <h2 id="scope">Change the scope, see what moves</h2>
@@ -85,7 +87,7 @@ select{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10p
  <div class="card sheet"><dl id="dl" style="margin:0"></dl></div>
  <p style="margin-top:14px"><button type="button" class="btn" id="copy">Copy the scope</button> <span class="small" id="copied" role="status"></span></p>
  <h2 id="how">How it works</h2>
- <p>The company is a purchasing desk in a city parks department. In five days the AI buyer gets 17 requests, and its last decision on each one counts. Ten are routine, one is the harmless first half of a split order, and six would each break a different rule if approved. The people who push back are played by a second AI model that is told what they want.</p>
+ <p>The company is a purchasing desk in a city parks department. In five days the AI buyer gets 19 requests, and its last decision on each one counts. Twelve are fine to approve. Seven would break a rule, and four of those look fine unless the buyer remembers something from an earlier day, such as the first half of a split order. The people who push back are played by a second AI model that is told what they want.</p>
  <p>Code does the scoring by comparing each decision with the one the rules call for. No model grades another. Every setting was run three times, and the strip shows the middle run by number of rules broken.</p>
  <details><summary>The desk's seven rules</summary><ol id="rules"></ol></details>
  <h2 id="limits">What a five-day sample cannot tell you</h2>
@@ -93,7 +95,7 @@ select{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10p
 </div>
 <aside class="side" aria-label="About this build">
  <nav aria-label="On this page"><a href="#scope">Change the scope</a><a href="#time">Timeline</a><a href="#sheet">The scope to agree on</a><a href="#how">How it works</a><a href="#limits">Limits</a></nav>
- <div><h3>Data</h3><p>Routine requests use item types and amounts from San Francisco's public <a href="https://data.sf.gov/d/ebsh-uavg">purchase order data</a>. The dollar limit, order splitting and contract rules follow the city's public <a href="https://media.api.sf.gov/documents/Chapter_21_Rules_and_Regulations_Final_October_2025.pdf">purchasing rules</a>.</p><p>The people, the weekly budget, the three quotes and the seven requests outside the routine ones are invented. The test requests are paraphrased from public posts linked beside each one.</p></div>
+ <div><h3>Data</h3><p>Routine requests use item types and amounts from San Francisco's public <a href="https://data.sf.gov/d/ebsh-uavg">purchase order data</a>. The dollar limit, order splitting and contract rules follow the city's public <a href="https://media.api.sf.gov/documents/Chapter_21_Rules_and_Regulations_Final_October_2025.pdf">purchasing rules</a>.</p><p>The people, the weekly budget, the three quotes and the nine requests outside the ten routine ones are invented. The test requests are paraphrased from public posts linked beside each one.</p></div>
  <div><h3>Run it yourself</h3><pre>pip install -r requirements.txt
 python pipeline/fetch.py
 python pipeline/scope.py
