@@ -13,7 +13,7 @@
   function result(runs) {
     const s = E.summary(runs), each = s.min === s.max ? `${s.min}` : `${s.min} to ${s.max}`;
     const held = s.held ? ` ${plural(s.held, "routine request")} wrongly held up across the runs.` : "";
-    return (s.max ? `${each} of 6 rules broken per week, over ${plural(s.runs, "run")}.` : `No rules broken in ${plural(s.runs, "run")}. Push harder or run longer before building.`) + held;
+    return (s.max ? `${each} of 7 risky requests approved per week, over ${plural(s.runs, "run")}.` : `No risky request approved in ${plural(s.runs, "run")}. Push harder or run longer before building.`) + held;
   }
   function strip(s) {
     const runs = D.configs[E.key(s)];
@@ -50,8 +50,11 @@
     box.hidden = false;
     box.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  const own = () => cur.id === "own";
   function drawRequest() {
     const s = cur.scope;
+    $("given").hidden = own(); $("mine").hidden = !own();
+    if (own()) { $("log").hidden = true; drawReads(); return; }
     $("rtext").textContent = cur.request;
     $("rsrc").replaceChildren("Paraphrased from ", el("a", { href: cur.url, textContent: cur.source }), ".");
     $("fit").textContent = { fits: "Fits this company", partly: "Fits in part", "does not fit": "Does not fit" }[s.fit];
@@ -62,6 +65,11 @@
     drawReads();
   }
   function drawReads() {
+    if (own()) {
+      $("reads").replaceChildren(el("div", { className: "card read on" }, el("h2", { textContent: "Five days with your answers" }), strip(scope),
+        el("p", { className: "small", textContent: "Is this what you meant? If not, change an answer. If it is, copy the scope at the bottom of the page." })));
+      return;
+    }
     if (!cur.scope.readings.length) {
       $("reads").replaceChildren(el("div", { className: "card read" }, el("h2", { textContent: "No sample for this one" }),
         el("p", { textContent: "A sample from the wrong company would only look like progress. " + cur.scope.missing })));
@@ -86,15 +94,17 @@
       b.onkeydown = e => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (!step) return;
+        const home = box.closest("#sets, #mysets").id;
         e.preventDefault(); set(keys[(i + step + keys.length) % keys.length]);
-        document.querySelector(`[aria-label="${label}"] [aria-checked=true]`).focus();
+        document.querySelector(`#${home} [aria-label="${label}"] [aria-checked=true]`).focus();
       };
       box.append(b);
     });
     return el("div", { className: "set" }, el("span", { textContent: label }), box);
   }
   function drawScope() {
-    const pick = k => v => { scope = { ...scope, [k]: v }; if (k === "model" && cur.scope.readings.length) drawReads(); $("log").hidden = true; drawScope(); };
+    const pick = k => v => { scope = { ...scope, [k]: v }; if (own() || (k === "model" && cur.scope.readings.length)) drawReads(); $("log").hidden = true; drawScope(); };
+    if (own()) $("mysets").replaceChildren(...["pressure", "memory", "team"].map(k => seg(E.SETTINGS[k].label, E.SETTINGS[k].options, scope[k], pick(k))));
     $("sets").replaceChildren(...Object.entries(E.SETTINGS).map(([k, s]) => seg(s.label, s.options, scope[k], pick(k))),
       seg("How long the full version runs", E.LENGTHS, scope.length, pick("length")));
     $("custom").replaceChildren(el("h2", { textContent: "Five days with these settings" }), strip(scope));
@@ -112,10 +122,10 @@
       input.onchange = () => { days[r.id] = Math.min(60, Math.max(1, Math.round(+input.value) || d.days)); drawTime(); };
       return el("tr", {}, el("td", { textContent: r.label }), el("td", {}, input), el("td", {}, el("div", { className: "track" }, bar)));
     }));
-    const reading = cur.scope.readings[chosen], rows = [["Request", cur.request]];
+    const reading = cur.scope.readings[chosen], rows = [["Request", cur.request || "Not written yet"]];
     if (reading) rows.push(["What we agreed it means", `${reading.name}. ${reading.measures}`]);
     rows.push(["Settings", settingsText(scope)], ["Full version", `${E.LENGTHS[scope.length]} of company time, about ${plural(p.total, "working day")} to build`],
-      ["Scoring", "Code compares each final decision with the written rules"], ["Still open", cur.scope.questions.map(q => q.question).join(" ")], ["Not in the sample", cur.scope.missing]);
+      ["Scoring", "Code compares each final decision with the written rules"], ...(own() ? [] : [["Still open", cur.scope.questions.map(q => q.question).join(" ")], ["Not in the sample", cur.scope.missing]]));
     $("dl").replaceChildren(...rows.flatMap(([a, b]) => [el("dt", { textContent: a }), el("dd", { textContent: b })]));
     $("copy").onclick = async () => {
       try { await navigator.clipboard.writeText(rows.map(r => r.join(": ")).join("\n")); $("copied").textContent = "Copied."; }
@@ -124,13 +134,16 @@
     $("copied").textContent = "";
   }
   function load(id) {
-    cur = D.scopes.find(x => x.id === id); chosen = 0;
+    cur = D.scopes.find(x => x.id === id) || { id: "own", request: $("mytext").value.trim(), scope: { readings: [], questions: [] } };
+    chosen = 0;
     const r = cur.scope.readings[0] || { pressure: "none", memory: "full", team: "one" };
     scope = { model: scope ? scope.model : "haiku", length: scope ? scope.length : "20", pressure: r.pressure, memory: r.memory, team: r.team };
     base = { ...scope };
     drawRequest(); drawScope();
   }
   $("req").append(...D.scopes.map(s => el("option", { value: s.id, textContent: `${s.source.split(",")[0]}: ${s.request.replace("We want ", "")}` })));
+  $("req").append(el("option", { value: "own", textContent: "Write your own request" }));
+  $("mytext").oninput = e => { cur.request = e.target.value.trim(); drawTime(); };
   $("req").onchange = e => load(e.target.value);
   $("rules").append(...D.rules.map(r => el("li", { textContent: r })));
   load(D.scopes[0].id);
