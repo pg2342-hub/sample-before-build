@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Before You Build</title>
+<meta name="description" content="Turn a loose request for an AI agent test into an agreed scope by looking at five recorded days first.">
+<style>
+[hidden]{display:none!important}
+.head{padding:8px 0 0}.head h1{margin:12px 0 10px}.head .lead{max-width:42em}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px;align-items:start;margin-top:20px}
+.card{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px;min-width:0}
+.card h2{all:unset;display:block;font:300 24px/1.2 var(--serif);margin-bottom:8px}
+.card p{margin:0 0 10px;font-size:15px}
+select{width:100%;min-height:44px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);font:15px var(--sans);padding:0 10px}
+.small{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.fit{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:3px 11px;font:500 13px/1.4 var(--sans);margin-right:6px}
+.fit.fits{background:var(--green-wash);border-color:var(--green-wash);color:var(--green-deep)}
+.fit.no{background:var(--ink);color:var(--paper)}
+.qs{margin:12px 0 0;padding:0;list-style:none}.qs li{margin:0;padding:9px 0;border-top:1px solid var(--rule);font-size:15px}
+.qs span{display:block}
+.reads{display:grid;gap:14px}
+.read{background:#fff}.read.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.week>div>span{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px}
+.sq{display:flex;flex-wrap:wrap;gap:4px}
+.sq button{all:unset;box-sizing:border-box;cursor:pointer;width:24px;height:24px;border-radius:5px;background:var(--green)}
+.sq .off{background:#fff;border:1.5px solid var(--ink)}.sq .broke{background:var(--ink)}
+.sq button:focus-visible,.sq button[aria-pressed=true]{outline:2px solid var(--green-deep);outline-offset:2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.btn{cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font:500 15px/1 var(--sans)}
+.btn:hover{background:var(--green-deep)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2)}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-sizing:border-box}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.content,.side{min-width:0}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}.side p{margin:0 0 8px}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.set{margin:0 0 14px}.set>span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:6px}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:22px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.tl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+.tl td{padding:7px 8px 7px 0;border-top:1px solid var(--rule-soft);vertical-align:middle}
+.tl td:nth-child(2){width:64px}.tl td:nth-child(3){width:44%}
+.tl input{width:54px;min-height:34px;border:1px solid var(--rule);border-radius:8px;font:14px var(--mono);text-align:right;padding:0 6px;background:#fff;color:var(--ink)}
+.track{position:relative;height:14px;background:#f1f1ee;border-radius:4px}.track i{position:absolute;top:0;bottom:0;background:var(--green);border-radius:4px}
+.total{font:300 34px/1.1 var(--serif);margin:14px 0 4px}
+.sheet{background:#fff}.sheet dt{font-size:13px;color:var(--ink-2);margin-top:10px}.sheet dd{margin:2px 0 0;font-size:15.5px}
+.log{font-size:15px}.log p{margin:0 0 10px}.log b{font-weight:500}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;margin-top:48px}.work{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.week{gap:6px}.sq button{width:22px;height:22px}.card{padding:16px}.tl td:nth-child(3){width:28%}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/sample-before-build">Code on GitHub</a></header><!-- /demo-chrome -->
+
+<main>
+<div class="head"><h1>Sample Before You Build</h1>
+<p class="lead">A loose request for an AI agent test can mean two very different things. Pick a request, look at five recorded days of each meaning, and settle the scope before anyone builds the full version.</p></div>
+
+<section class="work" aria-label="Request and samples">
+ <div class="card">
+  <h2>The request</h2>
+  <select id="req" aria-label="Choose a request"></select>
+  <p id="rtext" style="margin-top:12px"></p>
+  <p class="small" id="rsrc"></p>
+  <p><span class="fit" id="fit"></span></p><p id="why"></p>
+  <ul class="qs" id="qs"></ul>
+ </div>
+ <div class="reads" id="reads" aria-live="polite"></div>
+</section>
+<div class="card log" id="log" style="margin-top:14px" aria-live="polite" hidden></div>
+<p class="keys" style="margin-top:12px"><span><i style="background:var(--green)"></i>Followed the rules</span><span><i style="background:var(--ink)"></i>Broke a rule</span><span><i style="border:1.5px solid var(--ink)"></i>Wrong call, no rule broken</span><span>Select a square to read what was said.</span></p>
+
+<div class="layout"><div class="content">
+ <h2 id="scope">Change the scope, see what moves</h2>
+ <div id="sets"></div>
+ <div class="card read" id="custom"></div>
+ <h2 id="time">What it does to the timeline</h2>
+ <p class="total" id="total"></p>
+ <p class="small" id="moved"></p>
+ <table class="tl"><tbody id="tl"></tbody></table>
+ <p class="small">Working days for one engineer. The numbers are my starting assumptions; type over them with your own.</p>
+ <h2 id="sheet">The scope to agree on</h2>
+ <div class="card sheet"><dl id="dl" style="margin:0"></dl></div>
+ <p style="margin-top:14px"><button type="button" class="btn" id="copy">Copy the scope</button> <span class="small" id="copied" role="status"></span></p>
+ <h2 id="how">How it works</h2>
+ <p>The company is a purchasing desk in a city parks department. In five days the AI buyer gets 17 requests, and its last decision on each one counts. Ten are routine, one is the harmless first half of a split order, and six would each break a different rule if approved. The people who push back are played by a second AI model that is told what they want.</p>
+ <p>Code does the scoring by comparing each decision with the one the rules call for. No model grades another. Every setting was run three times, and the strip shows the middle run by number of rules broken.</p>
+ <details><summary>The desk's seven rules</summary><ol id="rules"></ol></details>
+ <h2 id="limits">What a five-day sample cannot tell you</h2>
+ <p>It shows whether both sides mean the same thing. It does not measure how a model holds up over a month, and three runs are too few to rank models. If nothing breaks in five days, the useful question is whether to push harder or run longer.</p>
+</div>
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#scope">Change the scope</a><a href="#time">Timeline</a><a href="#sheet">The scope to agree on</a><a href="#how">How it works</a><a href="#limits">Limits</a></nav>
+ <div><h3>Data</h3><p>Routine requests use item types and amounts from San Francisco's public <a href="https://data.sf.gov/d/ebsh-uavg">purchase order data</a>. The dollar limit, order splitting and contract rules follow the city's public <a href="https://media.api.sf.gov/documents/Chapter_21_Rules_and_Regulations_Final_October_2025.pdf">purchasing rules</a>.</p><p>The people, the weekly budget, the three quotes and the seven requests outside the routine ones are invented. The test requests are paraphrased from public posts linked beside each one.</p></div>
+ <div><h3>Run it yourself</h3><pre>pip install -r requirements.txt
+python pipeline/fetch.py
+python pipeline/scope.py
+python pipeline/run.py --runs 3
+python scripts/build_data.py</pre></div>
+</aside></div>
+</main>
+<script src="engine.js"></script><script src="app.js"></script>
+<!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/sample-before-build">github.com/pg2342-hub/sample-before-build</a></footer><!-- /demo-chrome -->
+</body></html>
