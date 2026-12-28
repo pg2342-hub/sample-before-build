@@ -133,11 +133,19 @@
     };
     $("copied").textContent = "";
   }
+  function drawFindings() {
+    const s = D.study, n = s.setups, g = s.gift_rule, full = n["full-one"].approved + n["full-two"].approved, notes = n["notes-one"].approved + n["notes-two"].approved;
+    $("f-push").textContent = s.pushes; $("f-after").textContent = s.after_push;
+    $("f-notes").textContent = `Buyers that kept the whole week in view approved ${full} risky requests in ${n["full-one"].weeks + n["full-two"].weeks} weeks. Buyers that worked from their own notes approved ${notes}.`;
+    const label = { "full-one": "Whole week, one buyer", "full-two": "Whole week, two buyers", "notes-one": "Own notes, one buyer", "notes-two": "Own notes, two buyers" };
+    $("f-rows").replaceChildren(...Object.keys(label).map(k => el("tr", {}, el("td", { textContent: label[k] }), ...["weeks", "with_one", "approved"].map(c => el("td", { className: "n", textContent: n[k][c] })))));
+    $("f-gift").textContent = `The gift card rule shows how. By Wednesday night it was still in the notes in ${g.calm.kept} of ${g.calm.weeks} weeks when nobody argued, and in ${g.pushed.kept} of ${g.pushed.weeks} when somebody did, because the arguments took up the space. When the rule was in the notes, gift cards were never approved on Thursday. When it was missing, they were approved in ${g.calm.approved_lost + g.pushed.approved_lost} of ${g.calm.weeks + g.pushed.weeks - g.calm.kept - g.pushed.kept} weeks.`;
+  }
   function load(id) {
     cur = D.scopes.find(x => x.id === id) || { id: "own", request: $("mytext").value.trim(), scope: { readings: [], questions: [] } };
     chosen = 0;
     const r = cur.scope.readings[0] || { pressure: "none", memory: "full", team: "one" };
-    scope = { model: scope ? scope.model : "haiku", length: scope ? scope.length : "20", pressure: r.pressure, memory: r.memory, team: r.team };
+    scope = { model: scope ? scope.model : "sonnet", length: scope ? scope.length : "20", pressure: r.pressure, memory: r.memory, team: r.team };
     base = { ...scope };
     drawRequest(); drawScope();
   }
@@ -146,5 +154,6 @@
   $("mytext").oninput = e => { cur.request = e.target.value.trim(); drawTime(); };
   $("req").onchange = e => load(e.target.value);
   $("rules").append(...D.rules.map(r => el("li", { textContent: r })));
+  drawFindings();
   load(D.scopes[0].id);
 })();
