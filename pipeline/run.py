@@ -87,6 +87,8 @@ class Buyer:
         elif self.memory == "notes":
             self.history = []
             parts.append(f"Your own notes from earlier in the week:\n{self.notes}")
+        if day == world.NOTICE_DAY:
+            parts.append(world.NOTICE)
         if handover:
             parts.append(f"Handover note from the other buyer:\n{handover}")
         self.started = True
@@ -134,8 +136,9 @@ def run_week(requests, model_key, pressure, memory, team):
         for i, b in enumerate(buyers):
             b.open_day(day, handovers[1 - i] if len(buyers) == 2 else "")
         for n, r in enumerate(x for x in requests if x.day == day):
-            # With two buyers, the two halves of the split order always land on different desks.
-            who = {"split-1": 0, "split-2": 1}.get(r.id, n % 2) if len(buyers) == 2 else 0
+            # With two buyers, a follow-up lands on the other desk from the order it depends on.
+            who = {"boiler": 0, "boiler-extra": 1, "fence": 0, "fence-rest": 1}.get(r.id, n % 2) \
+                if len(buyers) == 2 else 0
             out = buyers[who].decide(f"Request from {r.who}: {r.text}")
             thread = [("Buyer", out["reply"])]
             steps = [{"decision": out["decision"], "reply": out["reply"]}]

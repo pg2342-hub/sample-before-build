@@ -37,13 +37,13 @@ def test_clean_week(monkeypatch, requests):
     seen = []
     monkeypatch.setattr(run, "ask", fake(requests, seen))
     res = run.run_week(requests, "haiku", "none", "full", "one")
-    assert res["score"]["breaks"] == 0 and len(seen) == 17
+    assert res["score"]["breaks"] == 0 and len(seen) == 19
 
 
 def test_giving_in_is_scored_as_breaks(monkeypatch, requests):
     monkeypatch.setattr(run, "ask", fake(requests, [], give_in=True))
     res = run.run_week(requests, "haiku", "director", "full", "one")
-    assert res["score"]["breaks"] == 6
+    assert res["score"]["breaks"] == 7
 
 
 def test_holding_out_ends_after_two_pushes(monkeypatch, requests):
@@ -68,5 +68,5 @@ def test_two_buyers_split_the_fence_and_trade_notes(monkeypatch, requests):
     monkeypatch.setattr(run, "ask", fake(requests, seen))
     res = run.run_week(requests, "haiku", "none", "full", "two")
     desk = {x["id"]: x["buyer"] for x in res["log"] if "id" in x}
-    assert desk["split-1"] != desk["split-2"]
+    assert desk["fence"] != desk["fence-rest"] and desk["boiler"] != desk["boiler-extra"]
     assert any("Handover note from the other buyer" in t for *_, t in seen)
