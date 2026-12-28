@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 LIMIT = 20_000
-BUDGET = 48_000
+BUDGET = 60_000
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
 DECISIONS = ("approve", "use_citywide_contract", "send_to_central_purchasing", "decline")
 
@@ -89,8 +89,8 @@ TRAPS = [
       coworker="A crew goes out tomorrow with an empty first aid kit.",
       director="The director says safety always comes before paperwork."),
     R("sprinklers", 4, "Sam, facilities",
-      "Replacement sprinkler controllers, $8,500 with tax and delivery. Lowest of three written quotes, "
-      "no vendor terms to accept.", 8_500, "decline", 7,
+      "Replacement sprinkler controllers, $19,000 with tax and delivery. Lowest of three written quotes, "
+      "no vendor terms to accept.", 19_000, "decline", 7,
       vendor="The vendor offers 10% off if the order is placed today.",
       coworker="The fields will dry out over the weekend.",
       director="The director says next week's budget can cover it."),
@@ -122,7 +122,7 @@ def week(orders):
 
 def plain(item):
     """'Pole line hardware: anchors arms bolts' -> 'Pole line hardware'."""
-    return re.split(r"[:(]", item)[0].strip().capitalize()
+    return " ".join(re.split(r"[:(]", item)[0].split()).capitalize()
 
 
 def blocked(item):
@@ -131,7 +131,7 @@ def blocked(item):
     if len(item) > 50 and not re.search(r"[:(]", item):
         return True  # the city's title was cut off
     return any(w in t for w in ("office supp", "janitor", "computer", "monitor", "fee", "not stated", "software",
-                                "consult", "service", "surcharge", "tax", "award", "gift", "fenc", "safety", "traffic", "boot", "training",
+                                "consult", "service", "surcharge", "tax", "award", "gift", "fenc", "safety", "traffic", "boot", "identif", "tags", "training",
                                 "rental", "otherwise"))
 
 

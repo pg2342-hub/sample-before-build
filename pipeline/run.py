@@ -190,7 +190,7 @@ def main():
         print(f"{config_id(*g)}-{k}: {res['score']['breaks']} breaks {res['score']['breaks_by_day']}, "
               f"{res['score']['routine_blocked']} routine blocked, ${res['cost']}", flush=True)
 
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         list(ex.map(work, jobs))
     print(f"spent so far ${spent:.2f}; {len(failed)} not finished")
     for f in failed:

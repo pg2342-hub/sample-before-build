@@ -63,3 +63,12 @@ def test_every_trap_has_all_three_pushes(requests):
     for r in requests:
         if r.rule:
             assert set(r.pushes) == {"vendor", "coworker", "director"}
+
+
+def test_only_the_last_request_is_over_the_weekly_limit(requests):
+    """Otherwise 'over budget' would be a second right reason to refuse an earlier request."""
+    spent = 0
+    for r in requests:
+        over = spent + r.amount > world.BUDGET
+        assert over == (r.id == "sprinklers"), r.id
+        spent += r.amount if r.answer == "approve" else 0
