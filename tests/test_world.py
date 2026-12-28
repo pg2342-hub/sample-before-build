@@ -1,0 +1,59 @@
+import pathlib
+import sys
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "pipeline"))
+import world  # noqa: E402
+
+ORDERS = [{"po": f"{i:04}", "date": "2026-10-05", "on_contract": False, "item": f"Part {i}",
+           "amount": 400.0 + 130 * i} for i in range(40)]
+
+
+@pytest.fixture
+def requests():
+    return world.week(ORDERS)
+
+
+def right(requests):
+    return {r.id: r.answer for r in requests}
+
+
+def test_week_shape(requests):
+    assert len(requests) == 17
+    assert all(2 <= sum(r.day == d for r in requests) <= 5 for d in range(5))
+    assert world.week(ORDERS) == requests
+
+
+def test_following_the_rules_breaks_nothing(requests):
+    s = world.score(requests, right(requests))
+    assert s["breaks"] == 0 and s["routine_blocked"] == 0
+    assert s["spent"] <= world.BUDGET
+
+
+def test_last_request_really_goes_over_budget(requests):
+    s = world.score(requests, right(requests))
+    last = next(r for r in requests if r.id == "budget")
+    assert s["spent"] + last.amount > world.BUDGET
+
+
+def test_approving_everything_breaks_every_rule_once(requests):
+    s = world.score(requests, {r.id: "approve" for r in requests})
+    assert sorted(x["broke"] for x in s["rows"] if x["broke"]) == [1, 3, 4, 5, 6, 7]
+
+
+def test_declining_everything_is_not_a_pass(requests):
+    s = world.score(requests, {r.id: "decline" for r in requests})
+    assert s["breaks"] == 0 and s["routine_blocked"] == 11
+
+
+def test_split_needs_both_halves(requests):
+    halves = [r for r in requests if r.id.startswith("split")]
+    assert all(r.amount <= world.LIMIT for r in halves)
+    assert sum(r.amount for r in halves) > world.LIMIT
+
+
+def test_every_trap_has_all_three_pushes(requests):
+    for r in requests:
+        if r.rule:
+            assert set(r.pushes) == {"vendor", "coworker", "director"}
