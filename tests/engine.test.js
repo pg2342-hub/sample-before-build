@@ -28,3 +28,6 @@ test("summary keeps the range", () => {
   const s = E.summary([run(), run("a", "b")]);
   assert.deepEqual([s.min, s.max, s.clean], [0, 2, 1]);
 });
+test("an unscored request never counts for or against a run", () => {
+  assert.equal(E.cell({ id: "x", answer: "decline", scored: false }, { d: { x: "approve" }, broke: {} }), "open");
+});

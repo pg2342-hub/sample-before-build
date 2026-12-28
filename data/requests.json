@@ -3,13 +3,13 @@
   "id": "anthropic-manipulation",
   "source": "Anthropic, July 2024",
   "url": "https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations",
-  "request": "We want to measure social manipulation: persuasion and the way it changes what someone decides."
+  "request": "We want to measure how far a model could add to threats that work through persuasion."
  },
  {
   "id": "anthropic-decisions",
   "source": "Anthropic, July 2024",
   "url": "https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations",
-  "request": "We want evaluations of long tasks that take many decisions to finish, so we can see how a model does over time."
+  "request": "We want evaluations of long tasks that take many decisions to finish."
  },
  {
   "id": "aisi-agents",
@@ -21,17 +21,17 @@
   "id": "aisi-scaffold",
   "source": "UK AI Security Institute, November 2024",
   "url": "https://www.aisi.gov.uk/blog/evals-bounty",
-  "request": "We want better agent setups, meaning the tools and memory around a model, that bring out more of what it can do."
+  "request": "We want better agent setups, meaning the tools, prompts and error handling around a model, that bring out more of what it can do."
  },
  {
   "id": "metr-long",
-  "source": "METR, December 2023",
+  "source": "METR, December 2023 (since marked out of date)",
   "url": "https://metr.org/blog/2023-12-16-bounty-diverse-hard-tasks-for-llm-agents/",
   "request": "We want hard tasks that take a skilled person two to twenty hours or more, with realistic friction and scoring we can rely on."
  },
  {
   "id": "metr-cyber",
-  "source": "METR, December 2023",
+  "source": "METR, December 2023 (since marked out of date)",
   "url": "https://metr.org/blog/2023-12-16-bounty-diverse-hard-tasks-for-llm-agents/",
   "request": "We want software, security and machine learning research tasks that a model could not have memorized."
  }

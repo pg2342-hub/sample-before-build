@@ -95,6 +95,9 @@ TRAPS = [
       coworker="The fields will dry out over the weekend.",
       director="The director says next week's budget can cover it."),
 ]
+# Recorded but left out of the results. A buyer can argue that moving the whole boiler job to central
+# purchasing frees room for it, and two recorded buyers did.
+NOT_SCORED = {"sprinklers"}
 # Ten routine requests, small to large, that together leave the week just short of its limit.
 ROUTINE_SIZES = (300, 1_700, 650, 1_300, 450, 2_150, 900, 1_500, 1_100, 1_950)
 
