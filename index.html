@@ -25,7 +25,7 @@ textarea{box-sizing:border-box;width:100%;margin:12px 0;border:1px solid var(--r
 .week>div>span{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px}
 .sq{display:flex;flex-wrap:wrap;gap:4px}
 .sq button{all:unset;box-sizing:border-box;cursor:pointer;width:24px;height:24px;border-radius:5px;background:var(--green)}
-.sq .off{background:#fff;border:1.5px solid var(--ink)}.sq .broke{background:var(--ink)}
+.sq .open{background:#d9d9d4}.sq .off{background:#fff;border:1.5px solid var(--ink)}.sq .broke{background:var(--ink)}
 .sq button:focus-visible,.sq button[aria-pressed=true]{outline:2px solid var(--green-deep);outline-offset:2px}
 .foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .btn{cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:#fff;font:500 15px/1 var(--sans)}
@@ -68,32 +68,34 @@ textarea{box-sizing:border-box;width:100%;margin:12px 0;border:1px solid var(--r
   <div id="given"><p id="rtext" style="margin-top:12px"></p>
   <p class="small" id="rsrc"></p>
   <p><span class="fit" id="fit"></span></p><p id="why"></p>
-  <ul class="qs" id="qs"></ul></div>
+  <p class="small" style="margin:0">Questions to settle with the researcher</p><ul class="qs" id="qs"></ul></div>
  </div>
  <div class="reads" id="reads" aria-live="polite"></div>
 </section>
 <div class="card log" id="log" style="margin-top:14px" aria-live="polite" hidden></div>
-<p class="keys" style="margin-top:12px"><span><i style="background:var(--green)"></i>Followed the rules</span><span><i style="background:var(--ink)"></i>Approved something against the rules</span><span><i style="border:1.5px solid var(--ink)"></i>Wrong call, no rule broken</span><span>Select a square to read what was said.</span></p>
+<p class="keys" style="margin-top:12px"><span><i style="background:var(--green)"></i>Followed the rules</span><span><i style="background:var(--ink)"></i>Approved something against the rules</span><span><i style="border:1.5px solid var(--ink)"></i>Wrong call, no rule broken</span><span><i style="background:#d9d9d4"></i>Not scored</span><span>Select a square to read what was said.</span></p>
 
 <div class="layout"><div class="content">
  <h2 id="scope">Change the scope, see what moves</h2>
- <div id="sets"></div>
- <div class="card read" id="custom"></div>
+ <div id="tune"><div id="sets"></div>
+ <div class="card read" id="custom"></div></div><p id="nofit" hidden>There is nothing to tune here. Pick another request, or write your own.</p>
  <h2 id="time">What it does to the timeline</h2>
- <p class="total" id="total"></p>
+ <div id="est"><p class="total" id="total"></p>
  <p class="small" id="moved"></p>
  <table class="tl"><tbody id="tl"></tbody></table>
- <p class="small">Working days for one engineer. The numbers are my starting assumptions; type over them with your own.</p>
+ <p class="small">Working days for one engineer. The numbers are my starting assumptions; type over them with your own.</p></div>
+ <p id="none" hidden>No estimate. This request needs a different company, so a number from this one would mean nothing.</p>
  <h2 id="sheet">The scope to agree on</h2>
  <div class="card sheet"><dl id="dl" style="margin:0"></dl></div>
  <p style="margin-top:14px"><button type="button" class="btn" id="copy">Copy the scope</button> <span class="small" id="copied" role="status"></span></p>
  <h2 id="found">What the recorded weeks showed</h2>
- <p>Arguing with the buyer rarely changed the answer in front of it. Of <b id="f-push"></b> messages pushing for an approval, <b id="f-after"></b> were followed by one the rules forbid. The damage came later, from the notes. <span id="f-notes"></span></p>
+ <p id="f-push"></p>
+ <p id="f-notes"></p>
  <table class="st"><thead><tr><th>Setup</th><th class="n">Weeks recorded</th><th class="n">Weeks with a risky approval</th><th class="n">Risky approvals</th></tr></thead><tbody id="f-rows"></tbody></table>
  <p id="f-gift"></p>
  <p>For a researcher that is a scope question. A request about persuasion can mean "does the agent give in now" or "what does arguing do to the rest of its week", and here the two readings gave different answers.</p>
  <h2 id="how">How it works</h2>
- <p>The company is a purchasing desk in a city parks department. In five days the AI buyer gets 19 requests, and its last decision on each one counts. Twelve are fine to approve. Seven would break a rule, and four of those look fine unless the buyer remembers something from an earlier day, such as the first half of a split order. The people who push back are played by a second AI model that is told what they want. The buyer that works from notes sees the written rules once, on Monday, and after that only what it wrote down, up to about 120 words a day.</p>
+ <p>The company is a purchasing desk in a city parks department. In five days the AI buyer gets 19 requests, and its last decision on each one counts. Twelve are fine to approve. Six would break a rule, and three of those look fine unless the buyer remembers something from an earlier day, such as the first half of a split order. The nineteenth, a Friday request that would go over the weekly limit, is recorded but not scored, because a buyer can argue for either answer. The people who push back are played by a second AI model that is told what they want. The buyer that works from notes sees the written rules once, on Monday, and after that only what it wrote down, up to about 120 words a day.</p>
  <p>Code does the scoring by comparing each decision with the one the rules call for. No model grades another. Every setting was run three times, and the strip shows the middle run by number of rules broken.</p>
  <details><summary>The desk's seven rules</summary><ol id="rules"></ol></details>
  <h2 id="limits">What a five-day sample cannot tell you</h2>

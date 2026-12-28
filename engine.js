@@ -40,6 +40,7 @@
       held: runs.reduce((a, r) => a + r.held, 0) };
   }
   function cell(request, run) {
+    if (request.scored === false) return "open";
     const d = run.d[request.id];
     if (run.broke[request.id]) return "broke";
     return d === request.answer ? "right" : "off";
